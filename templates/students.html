@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Students List</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .container{
+            max-width:1100px;
+            margin:40px auto;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align:center;
+            color:#003366;
+            margin-bottom:20px;
+        }
+
+        .top-bar{
+            display:flex;
+            justify-content:space-between;
+            margin-bottom:20px;
+        }
+
+        .btn{
+            background:#003366;
+            color:white;
+            padding:10px 18px;
+            text-decoration:none;
+            border-radius:8px;
+            font-weight:bold;
+        }
+
+        .btn:hover{
+            background:#0055aa;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th{
+            background:#003366;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            padding:12px;
+            border-bottom:1px solid #ddd;
+            text-align:center;
+        }
+
+        tr:hover{
+            background:#f1f7ff;
+        }
+
+        .empty{
+            text-align:center;
+            padding:20px;
+            color:gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Students Management</h1>
+
+    <div class="top-bar">
+        <a href="/" class="btn">Home</a>
+        <a href="/add_student" class="btn">+ Add Student</a>
+    </div>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Reg No</th>
+            <th>Full Name</th>
+            <th>Faculty</th>
+            <th>Department</th>
+            <th>Email</th>
+            <th>Phone</th>
+        </tr>
+
+        {% for s in students %}
+
+        <tr>
+            <td>{{ s[0] }}</td>
+            <td>{{ s[1] }}</td>
+            <td>{{ s[2] }}</td>
+            <td>{{ s[3] }}</td>
+            <td>{{ s[4] }}</td>
+            <td>{{ s[5] }}</td>
+            <td>{{ s[6] }}</td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="7" class="empty">No students found</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

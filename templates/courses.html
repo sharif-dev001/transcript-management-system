@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Courses Management</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body{
+            background:#f4f6f9;
+        }
+
+        .container{
+            max-width:1100px;
+            margin:40px auto;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align:center;
+            color:#003366;
+            margin-bottom:20px;
+        }
+
+        .top-bar{
+            display:flex;
+            justify-content:space-between;
+            margin-bottom:20px;
+        }
+
+        .btn{
+            background:#003366;
+            color:white;
+            padding:10px 18px;
+            text-decoration:none;
+            border-radius:8px;
+            font-weight:bold;
+        }
+
+        .btn:hover{
+            background:#0055aa;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th{
+            background:#003366;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            text-align:center;
+            padding:12px;
+            border-bottom:1px solid #ddd;
+        }
+
+        tr:hover{
+            background:#f1f7ff;
+        }
+
+        .empty{
+            text-align:center;
+            padding:20px;
+            color:gray;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Courses Management</h1>
+
+    <div class="top-bar">
+        <a href="/" class="btn">Home</a>
+        <a href="/add_course" class="btn">+ Add Course</a>
+    </div>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Course Code</th>
+            <th>Course Title</th>
+            <th>Credits</th>
+        </tr>
+
+        {% for c in courses %}
+
+        <tr>
+            <td>{{ c[0] }}</td>
+            <td>{{ c[1] }}</td>
+            <td>{{ c[2] }}</td>
+            <td>{{ c[3] }}</td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="4" class="empty">No courses available</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

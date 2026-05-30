@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Add Course</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .form-container{
+            max-width:500px;
+            margin:50px auto;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            text-align:center;
+            color:#003366;
+            margin-bottom:20px;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+            border:1px solid #ccc;
+            border-radius:8px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#003366;
+            color:white;
+            border:none;
+            border-radius:8px;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0055aa;
+        }
+
+        .back{
+            display:block;
+            text-align:center;
+            margin-top:15px;
+            text-decoration:none;
+            color:#003366;
+            font-weight:bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h2>Add New Course</h2>
+
+    <form method="POST">
+
+        <input type="text" name="course_code" placeholder="Course Code" required>
+
+        <input type="text" name="course_title" placeholder="Course Title" required>
+
+        <input type="number" name="credits" placeholder="Credits" required>
+
+        <button type="submit">Save Course</button>
+
+    </form>
+
+    <a href="/courses" class="back">← Back to Courses</a>
+
+</div>
+
+</body>
+</html>
